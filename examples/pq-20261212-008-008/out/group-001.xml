@@ -1,0 +1,5 @@
+<log>
+<capture from="110" id="moon" image="c86e00657132b69342d355ba069b18a1a9814205f26895495093738bb03b3e79" session="training" signal="72" to="119">月海 &amp; 土星 🌙</capture>
+<annotation id="anno-zh-moon" language="zh" observation="moon" state="confirmed" version="417f2bd76b8b5fcc0f5be1db0b858edbadfc0bf788c985738912ca88a6557afb">中文注记：月海 &amp; 土星同框，雨海纹理清晰、信号 72；本条注记已经独立复核稿逐字确认，可进入教学包。</annotation>
+<review at="122" id="review-zh-moon" observer="tutor-one" outcome="accepted" snapshot="cda64f02dce3c0e6bd52e9fcfa05b63ea6e2dd1162b0d9dcffecbdc0908b766f" target="anno-zh-moon">复核稿：已将中文注记逐字对照 field-log 中 moon 观测原件的规范指纹与真实字节范围，文案一致、复核人具备独立授课授权；同意编入按真实字节计量的 512 KiB 教学转交包。法语译注 anno-fr-moon 尚未经过独立确认，不得随已审核包交付。</review>
+</log>

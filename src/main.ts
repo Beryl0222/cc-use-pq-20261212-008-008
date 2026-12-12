@@ -9,6 +9,7 @@ import { classReport, differences, instrumentReport } from "./lesson/registry.js
 import { loadBytes, loadReceipt, workspace } from "./custody/read-files.js";
 import { issue, proofReport, verify } from "./custody/snapshot.js";
 import { certifyPacket, studyPacket } from "./custody/transcript.js";
+import { planNotePackages, writePlanArtifacts } from "./teaching/notes.js";
 import { limits } from "./xml/tokenizer.js";
 
 const help = [
@@ -27,6 +28,7 @@ const help = [
   "send CHUNK RECEIPT BYTES STATION=FILE...",
   "check RECEIPT TRANSCRIPT",
   "compare CHUNK SESSION AT MAX PREVIOUS... -- CURRENT...",
+  "notes CHUNK OBSERVATION [OUT-DIR] STATION=FILE...  (512 KiB real-byte text groups; aliases: annotations, pack-notes)",
 ].join("\n");
 
 function num(raw: string, label: string, lo = 0, hi = 1_000_000) {
@@ -53,6 +55,51 @@ export async function command(params: string[]) {
   }
   const size = num(n, "byte chunk", 1, 131072);
   const read = (files: string[]) => workspace(files, size);
+  if (action === "notes" || action === "annotations" || action === "pack-notes") {
+    const observation = argument(args, 0);
+    code(observation);
+    const rest = args.slice(1);
+    const stationEntries = rest.filter(entry => entry.includes("="));
+    const outDir = rest.find(entry => !entry.includes("="));
+    if (!stationEntries.length) {
+      throw new RangeError("notes requires STATION=FILE sources");
+    }
+    const collection = await workspace(stationEntries, size);
+    const plan = planNotePackages(collection, observation);
+    if (!outDir) {
+      return plan;
+    }
+    const files = await writePlanArtifacts(outDir, plan);
+    return {
+      written: true,
+      outDir,
+      scenario: "pq-20261212-008-008",
+      limitBytes: plan.limitBytes,
+      deliverable: plan.deliverable,
+      observation: plan.observation?.id ?? null,
+      groups: plan.groups.map(group => ({
+        index: group.index,
+        file: files.find(path => path.endsWith(`group-${String(group.index).padStart(3, "0")}.xml`)),
+        html: files.find(path => path.endsWith(`group-${String(group.index).padStart(3, "0")}.html`)),
+        bytes: group.bytes,
+        digest: group.digest,
+        units: group.units.map(unit => unit.id),
+        replayOk: group.replay.ok,
+      })),
+      pendingGroups: plan.pendingGroups.map(group => ({
+        index: group.index,
+        file: files.find(path => path.endsWith(`pending-group-${String(group.index).padStart(3, "0")}.xml`)),
+        html: files.find(path => path.endsWith(`pending-group-${String(group.index).padStart(3, "0")}.html`)),
+        bytes: group.bytes,
+        digest: group.digest,
+        units: group.units.map(unit => unit.id),
+        replayOk: group.replay.ok,
+      })),
+      totals: plan.totals,
+      todos: plan.todos.map(todo => ({ code: todo.code, severity: todo.severity, subject: todo.subject, message: todo.message })),
+      artifacts: files,
+    };
+  }
   if (action === "locate") {
     return locateOrigin(await read(args.slice(2)), code(args[0]), num(args[1], "ordinal", 1, 8192));
   }

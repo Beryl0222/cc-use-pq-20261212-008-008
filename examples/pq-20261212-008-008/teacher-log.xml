@@ -1,0 +1,6 @@
+<log>
+<lecturer class="class-a" educator="tutor-one" from="109" id="course-teacher-a" scope="capture" to="190"/>
+<lecturer class="class-a" educator="tutor-two" from="109" id="course-teacher-b" scope="session" to="190"/>
+<audit at="122" id="readback-moon" observer="tutor-one" outcome="accepted" snapshot="417f2bd76b8b5fcc0f5be1db0b858edbadfc0bf788c985738912ca88a6557afb" target="moon"/>
+<audit at="170" id="readback-class" observer="tutor-two" outcome="accepted" snapshot="91da4a46df8348e539f296fa1e7b00d4f0d335802ce565d1681870935188e4d3" target="training"/>
+</log>

@@ -7,6 +7,8 @@ export const limits = {
   text: 12288,
   elements: 8192,
   faults: 512,
+  // 教学转交包单包硬上限：512 KiB，按 UTF-8 真实字节计量（512 * 1024 = 524288）。
+  notePacket: 512 * 1024,
 } as const;
 
 export const hash = (value: Buffer | string) => createHash("sha256").update(value).digest("hex");

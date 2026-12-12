@@ -1,0 +1,7 @@
+<log>
+<annotation id="anno-zh-moon" language="zh" observation="moon" state="confirmed" version="417f2bd76b8b5fcc0f5be1db0b858edbadfc0bf788c985738912ca88a6557afb">中文注记：月海 &amp; 土星同框，雨海纹理清晰、信号 72；本条注记已经独立复核稿逐字确认，可进入教学包。</annotation>
+<annotation id="anno-fr-moon" language="fr" observation="moon" state="pending" version="417f2bd76b8b5fcc0f5be1db0b858edbadfc0bf788c985738912ca88a6557afb">Traduction française provisoire : « Mer de la Pluie et Saturne » ; ciel clair (clarté 79 %), observation de décembre, lumière rasante sur les cratères.</annotation>
+<annotation id="anno-xx-moon" language="xx" observation="moon" state="pending" version="417f2bd76b8b5fcc0f5be1db0b858edbadfc0bf788c985738912ca88a6557afb">Unknown-language placeholder that must never be counted as a teaching note.</annotation>
+<annotation id="anno-zh-stale" language="zh" observation="moon" state="confirmed" version="72a2dd769a8204571758e2cdb1fbe327412663c04b5c8aa290cb6b77a77df6b2">中文注记（旧版本）：此说明引用了错误的观测指纹，属于错误版本说明，不能充数。</annotation>
+<review at="122" id="review-zh-moon" observer="tutor-one" outcome="accepted" snapshot="cda64f02dce3c0e6bd52e9fcfa05b63ea6e2dd1162b0d9dcffecbdc0908b766f" target="anno-zh-moon">复核稿：已将中文注记逐字对照 field-log 中 moon 观测原件的规范指纹与真实字节范围，文案一致、复核人具备独立授课授权；同意编入按真实字节计量的 512 KiB 教学转交包。法语译注 anno-fr-moon 尚未经过独立确认，不得随已审核包交付。</review>
+</log>

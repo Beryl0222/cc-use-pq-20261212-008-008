@@ -1,4 +1,4 @@
-import { hash } from "../xml/tokenizer.js";
+import { hash, limits } from "../xml/tokenizer.js";
 
 export type TableName = "session" | "capture" | "weather" | "audit" | "lecturer" | "reservation";
 
@@ -64,7 +64,38 @@ export interface Reservation {
   seats: number;
 }
 
-export type Evidence = Session | Capture | Weather | Audit | Lecturer | Reservation;
+/**
+ * 同一笔观测（capture）的多语言注记。
+ * language 必须是教学语言登记表中的已知代码；version 钉住所注观测的规范指纹，
+ * 防止把错误版本的说明当作有效注记。state 只是来源自述，是否已审核由 review 记录独立佐证。
+ */
+export interface Annotation {
+  kind: "annotation";
+  id: string;
+  observation: string;
+  language: string;
+  state: "confirmed" | "pending";
+  version: string;
+  text: string;
+}
+
+/**
+ * 复核稿：一条针对注记（或观测）的独立复核，正文是复核文案本身，
+ * snapshot 钉住被复核内容的规范指纹；原件位置由读取层写入的 witness 字节范围给出。
+ * 同一条复核稿可以跨越任意读取小块到达，解析结果与一次性读入完全一致。
+ */
+export interface ReviewDraft {
+  kind: "review";
+  id: string;
+  target: string;
+  observer: string;
+  at: number;
+  outcome: "accepted" | "rejected";
+  snapshot: string;
+  text: string;
+}
+
+export type Evidence = Session | Capture | Weather | Audit | Lecturer | Reservation | Annotation | ReviewDraft;
 export type Original = { origin: string; ordinal: number; from: number; to: number; canonical: string };
 export type SignedItem<T extends Evidence = Evidence> = { record: T; witnesses: Original[] };
 
@@ -96,6 +127,18 @@ export function digest(value: unknown) {
   return value;
 }
 
+/** 注记/复核文案：NFC 归一、去掉元件排版空白，禁止换行与控制字符，按真实 UTF-8 字节限长。 */
+export function noteText(raw: string, label: string) {
+  const text = raw.trim().normalize("NFC");
+  if (!text || /[\n\r\t]/.test(text)) {
+    throw new RangeError("invalid " + label + " text");
+  }
+  if (Buffer.byteLength(text, "utf8") > limits.text) {
+    throw new RangeError(label + " text exceeds byte limit");
+  }
+  return text;
+}
+
 function exact(row: Record<string, string>, keys: string[]) {
   if (Object.keys(row).length !== keys.length || !keys.every(k => Object.hasOwn(row, k))) {
     throw new RangeError("unknown fields for record");
@@ -104,7 +147,8 @@ function exact(row: Record<string, string>, keys: string[]) {
 
 export function parseEvidence(kind: string, attrs: Record<string, string>, text: string): Evidence {
   const id = code(attrs.id);
-  if (kind !== "capture" && text.trim().length) {
+  const bodyKinds = kind === "capture" || kind === "annotation" || kind === "review";
+  if (!bodyKinds && text.trim().length) {
     throw new RangeError("unexpected record contents");
   }
   if (kind === "session") {
@@ -154,11 +198,32 @@ export function parseEvidence(kind: string, attrs: Record<string, string>, text:
     return { kind, id, classId: code(attrs.class), session: code(attrs.session), learner: code(attrs.learner),
       created: numeric(attrs.created, "reservation minute", 0, 1_000_000), seats: numeric(attrs.seats, "reserved seats", 1, 12) };
   }
+  if (kind === "annotation") {
+    exact(attrs, ["id", "observation", "language", "state", "version"]);
+    if (attrs.state !== "confirmed" && attrs.state !== "pending") {
+      throw new RangeError("invalid annotation confirmation state");
+    }
+    if (!/^[a-z]{2,3}(-[a-z0-9]{2,8})?$/.test(attrs.language)) {
+      throw new RangeError("invalid annotation language tag");
+    }
+    return { kind, id, observation: code(attrs.observation), language: attrs.language, state: attrs.state,
+      version: digest(attrs.version), text: noteText(text, "annotation") };
+  }
+  if (kind === "review") {
+    exact(attrs, ["id", "target", "observer", "at", "outcome", "snapshot"]);
+    if (attrs.outcome !== "accepted" && attrs.outcome !== "rejected") {
+      throw new RangeError("unknown review outcome");
+    }
+    return { kind, id, target: code(attrs.target), observer: code(attrs.observer),
+      at: numeric(attrs.at, "review minute", 0, 1_000_000), outcome: attrs.outcome,
+      snapshot: digest(attrs.snapshot), text: noteText(text, "review draft") };
+  }
   throw new RangeError("unknown observation record");
 }
 
-const escape = (text: string) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+export const escapeXml = (text: string) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
   .replaceAll('"', "&quot;");
+const escape = escapeXml;
 export function fingerprint(value: Evidence) {
   return hash(serializeEvidence(value));
 }
@@ -180,8 +245,14 @@ export function serializeEvidence(row: Evidence): string {
       outcome: row.outcome, snapshot: row.snapshot });
   } else if (row.kind === "lecturer") {
     Object.assign(values, { educator: row.educator, class: row.classId, scope: row.scope, from: row.from, to: row.to });
-  } else {
+  } else if (row.kind === "reservation") {
     Object.assign(values, { class: row.classId, session: row.session, learner: row.learner, created: row.created, seats: row.seats });
+  } else if (row.kind === "annotation") {
+    Object.assign(values, { observation: row.observation, language: row.language, state: row.state, version: row.version });
+    body = escape(row.text.normalize("NFC"));
+  } else {
+    Object.assign(values, { target: row.target, observer: row.observer, at: row.at, outcome: row.outcome, snapshot: row.snapshot });
+    body = escape(row.text.normalize("NFC"));
   }
   const attrs = Object.keys(values).sort().map(key => " " + key + '="' + escape(String(values[key])) + '"').join("");
   return body ? "<" + row.kind + attrs + ">" + body + "</" + row.kind + ">" : "<" + row.kind + attrs + "/>";

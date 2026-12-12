@@ -1,0 +1,285 @@
+{
+  "schema": "multilingual-observation-notes/1",
+  "limitBytes": 524288,
+  "observation": {
+    "id": "moon",
+    "kind": "capture",
+    "label": "月海 & 土星 🌙",
+    "digest": "417f2bd76b8b5fcc0f5be1db0b858edbadfc0bf788c985738912ca88a6557afb",
+    "session": "training",
+    "from": 110,
+    "to": 119,
+    "origins": [
+      {
+        "origin": "field-log",
+        "ordinal": 1,
+        "from": 6,
+        "to": 183,
+        "canonical": "417f2bd76b8b5fcc0f5be1db0b858edbadfc0bf788c985738912ca88a6557afb"
+      }
+    ]
+  },
+  "reviewed": [
+    {
+      "record": {
+        "kind": "annotation",
+        "id": "anno-zh-moon",
+        "observation": "moon",
+        "language": "zh",
+        "state": "confirmed",
+        "version": "417f2bd76b8b5fcc0f5be1db0b858edbadfc0bf788c985738912ca88a6557afb",
+        "text": "中文注记：月海 & 土星同框，雨海纹理清晰、信号 72；本条注记已经独立复核稿逐字确认，可进入教学包。"
+      },
+      "canonical": "cda64f02dce3c0e6bd52e9fcfa05b63ea6e2dd1162b0d9dcffecbdc0908b766f",
+      "origins": [
+        {
+          "origin": "notes-log",
+          "ordinal": 1,
+          "from": 6,
+          "to": 320,
+          "canonical": "cda64f02dce3c0e6bd52e9fcfa05b63ea6e2dd1162b0d9dcffecbdc0908b766f"
+        }
+      ],
+      "status": "reviewed",
+      "reasons": [],
+      "confirmation": {
+        "record": {
+          "kind": "review",
+          "id": "review-zh-moon",
+          "target": "anno-zh-moon",
+          "observer": "tutor-one",
+          "at": 122,
+          "outcome": "accepted",
+          "snapshot": "cda64f02dce3c0e6bd52e9fcfa05b63ea6e2dd1162b0d9dcffecbdc0908b766f",
+          "text": "复核稿：已将中文注记逐字对照 field-log 中 moon 观测原件的规范指纹与真实字节范围，文案一致、复核人具备独立授课授权；同意编入按真实字节计量的 512 KiB 教学转交包。法语译注 anno-fr-moon 尚未经过独立确认，不得随已审核包交付。"
+        },
+        "origin": {
+          "origin": "notes-log",
+          "ordinal": 5,
+          "from": 1175,
+          "to": 1669,
+          "canonical": "de3311484d336d338b69206758c4b92e26bbed2e6b2cce6052d02e2c326897d8"
+        },
+        "witnesses": [
+          {
+            "origin": "notes-log",
+            "ordinal": 5,
+            "from": 1175,
+            "to": 1669,
+            "canonical": "de3311484d336d338b69206758c4b92e26bbed2e6b2cce6052d02e2c326897d8"
+          }
+        ]
+      }
+    }
+  ],
+  "pending": [
+    {
+      "record": {
+        "kind": "annotation",
+        "id": "anno-fr-moon",
+        "observation": "moon",
+        "language": "fr",
+        "state": "pending",
+        "version": "417f2bd76b8b5fcc0f5be1db0b858edbadfc0bf788c985738912ca88a6557afb",
+        "text": "Traduction française provisoire : « Mer de la Pluie et Saturne » ; ciel clair (clarté 79 %), observation de décembre, lumière rasante sur les cratères."
+      },
+      "canonical": "8f4c2d351fca3a2b5fb5e8fccfe870682323b44237f00b23123479db4b80c095",
+      "origins": [
+        {
+          "origin": "notes-log",
+          "ordinal": 2,
+          "from": 321,
+          "to": 646,
+          "canonical": "8f4c2d351fca3a2b5fb5e8fccfe870682323b44237f00b23123479db4b80c095"
+        }
+      ],
+      "status": "pending",
+      "reasons": [
+        "没有以该注记为目标的独立复核稿（<review target>）"
+      ],
+      "confirmation": null
+    }
+  ],
+  "rejected": [
+    {
+      "id": "anno-xx-moon",
+      "observation": "moon",
+      "language": "xx",
+      "reason": "unknown-language",
+      "message": "unknown language xx",
+      "origins": [
+        {
+          "origin": "notes-log",
+          "ordinal": 3,
+          "from": 647,
+          "to": 889,
+          "canonical": "84a3d75bfed3a9292aac5ceb8a730cc182fca0037e9c7e567f6aec3a2539f3ab"
+        }
+      ]
+    },
+    {
+      "id": "anno-zh-stale",
+      "observation": "moon",
+      "language": "zh",
+      "reason": "wrong-version",
+      "message": "annotation version does not pin the observation",
+      "origins": [
+        {
+          "origin": "notes-log",
+          "ordinal": 4,
+          "from": 890,
+          "to": 1174,
+          "canonical": "4979ab197a8dd17816c171ff719d553384e6a706d918013c8d621bb76c0a25b4"
+        }
+      ],
+      "expectedVersion": "417f2bd76b8b5fcc0f5be1db0b858edbadfc0bf788c985738912ca88a6557afb",
+      "actualVersion": "72a2dd769a8204571758e2cdb1fbe327412663c04b5c8aa290cb6b77a77df6b2"
+    }
+  ],
+  "groups": [
+    {
+      "index": 1,
+      "id": "text-group-001",
+      "bytes": 1000,
+      "digest": "cb78d4b583611ca248db0d8a207b87cc174d830fa705a68ff4e3202912a67779",
+      "xml": "<log>\n<capture from=\"110\" id=\"moon\" image=\"c86e00657132b69342d355ba069b18a1a9814205f26895495093738bb03b3e79\" session=\"training\" signal=\"72\" to=\"119\">月海 &amp; 土星 🌙</capture>\n<annotation id=\"anno-zh-moon\" language=\"zh\" observation=\"moon\" state=\"confirmed\" version=\"417f2bd76b8b5fcc0f5be1db0b858edbadfc0bf788c985738912ca88a6557afb\">中文注记：月海 &amp; 土星同框，雨海纹理清晰、信号 72；本条注记已经独立复核稿逐字确认，可进入教学包。</annotation>\n<review at=\"122\" id=\"review-zh-moon\" observer=\"tutor-one\" outcome=\"accepted\" snapshot=\"cda64f02dce3c0e6bd52e9fcfa05b63ea6e2dd1162b0d9dcffecbdc0908b766f\" target=\"anno-zh-moon\">复核稿：已将中文注记逐字对照 field-log 中 moon 观测原件的规范指纹与真实字节范围，文案一致、复核人具备独立授课授权；同意编入按真实字节计量的 512 KiB 教学转交包。法语译注 anno-fr-moon 尚未经过独立确认，不得随已审核包交付。</review>\n</log>",
+      "units": [
+        {
+          "key": "observation:moon",
+          "kind": "observation",
+          "id": "moon",
+          "xml": "<capture from=\"110\" id=\"moon\" image=\"c86e00657132b69342d355ba069b18a1a9814205f26895495093738bb03b3e79\" session=\"training\" signal=\"72\" to=\"119\">月海 &amp; 土星 🌙</capture>"
+        },
+        {
+          "key": "annotation:anno-zh-moon",
+          "kind": "annotation",
+          "id": "anno-zh-moon",
+          "xml": "<annotation id=\"anno-zh-moon\" language=\"zh\" observation=\"moon\" state=\"confirmed\" version=\"417f2bd76b8b5fcc0f5be1db0b858edbadfc0bf788c985738912ca88a6557afb\">中文注记：月海 &amp; 土星同框，雨海纹理清晰、信号 72；本条注记已经独立复核稿逐字确认，可进入教学包。</annotation>"
+        },
+        {
+          "key": "review:review-zh-moon",
+          "kind": "review",
+          "id": "review-zh-moon",
+          "xml": "<review at=\"122\" id=\"review-zh-moon\" observer=\"tutor-one\" outcome=\"accepted\" snapshot=\"cda64f02dce3c0e6bd52e9fcfa05b63ea6e2dd1162b0d9dcffecbdc0908b766f\" target=\"anno-zh-moon\">复核稿：已将中文注记逐字对照 field-log 中 moon 观测原件的规范指纹与真实字节范围，文案一致、复核人具备独立授课授权；同意编入按真实字节计量的 512 KiB 教学转交包。法语译注 anno-fr-moon 尚未经过独立确认，不得随已审核包交付。</review>"
+        }
+      ],
+      "items": [
+        {
+          "kind": "observation",
+          "id": "moon"
+        },
+        {
+          "kind": "annotation",
+          "id": "anno-zh-moon",
+          "language": "zh"
+        },
+        {
+          "kind": "review",
+          "id": "review-zh-moon"
+        }
+      ],
+      "replay": {
+        "ok": true,
+        "rejected": 0,
+        "entries": 3,
+        "reasons": []
+      }
+    }
+  ],
+  "pendingGroups": [
+    {
+      "index": 1,
+      "id": "text-group-001",
+      "bytes": 338,
+      "digest": "af84e74d2bc6dbb84b5dfdc2408f78a235e788cd9814f3ddcf94b2d2fb965320",
+      "xml": "<log>\n<annotation id=\"anno-fr-moon\" language=\"fr\" observation=\"moon\" state=\"pending\" version=\"417f2bd76b8b5fcc0f5be1db0b858edbadfc0bf788c985738912ca88a6557afb\">Traduction française provisoire : « Mer de la Pluie et Saturne » ; ciel clair (clarté 79 %), observation de décembre, lumière rasante sur les cratères.</annotation>\n</log>",
+      "units": [
+        {
+          "key": "annotation:anno-fr-moon",
+          "kind": "annotation",
+          "id": "anno-fr-moon",
+          "xml": "<annotation id=\"anno-fr-moon\" language=\"fr\" observation=\"moon\" state=\"pending\" version=\"417f2bd76b8b5fcc0f5be1db0b858edbadfc0bf788c985738912ca88a6557afb\">Traduction française provisoire : « Mer de la Pluie et Saturne » ; ciel clair (clarté 79 %), observation de décembre, lumière rasante sur les cratères.</annotation>"
+        }
+      ],
+      "items": [
+        {
+          "kind": "annotation",
+          "id": "anno-fr-moon",
+          "language": "fr"
+        }
+      ],
+      "replay": {
+        "ok": true,
+        "rejected": 0,
+        "entries": 1,
+        "reasons": []
+      }
+    }
+  ],
+  "todos": [
+    {
+      "code": "pending-translation-confirmation",
+      "severity": "needs-confirmation",
+      "subject": "anno-fr-moon",
+      "message": "译注 anno-fr-moon（fr · French · Français）尚未经过独立确认：没有以该注记为目标的独立复核稿（<review target>）。它保留在待办中，但不会编入已审核教学文本组；请取得结论 accepted 且 snapshot 与注记规范指纹一致的独立复核稿后重新办理。",
+      "annotationId": "anno-fr-moon",
+      "language": "fr",
+      "origins": [
+        {
+          "origin": "notes-log",
+          "ordinal": 2,
+          "from": 321,
+          "to": 646,
+          "canonical": "8f4c2d351fca3a2b5fb5e8fccfe870682323b44237f00b23123479db4b80c095"
+        }
+      ]
+    },
+    {
+      "code": "unknown-language",
+      "severity": "source-defect",
+      "subject": "anno-xx-moon",
+      "message": "注记 anno-xx-moon 使用未知语言标签 “xx”，不在教学语言登记表内；该说明不能充数，已排除出文本组与计数。请改用登记语言（如 zh、fr）或先在语言登记表中登记。",
+      "annotationId": "anno-xx-moon",
+      "language": "xx",
+      "origins": [
+        {
+          "origin": "notes-log",
+          "ordinal": 3,
+          "from": 647,
+          "to": 889,
+          "canonical": "84a3d75bfed3a9292aac5ceb8a730cc182fca0037e9c7e567f6aec3a2539f3ab"
+        }
+      ]
+    },
+    {
+      "code": "wrong-version",
+      "severity": "source-defect",
+      "subject": "anno-zh-stale",
+      "message": "注记 anno-zh-stale 的 version 与观测真实规范指纹不一致，属于错误版本说明，不能充数；已排除出文本组与计数。",
+      "annotationId": "anno-zh-stale",
+      "language": "zh",
+      "origins": [
+        {
+          "origin": "notes-log",
+          "ordinal": 4,
+          "from": 890,
+          "to": 1174,
+          "canonical": "4979ab197a8dd17816c171ff719d553384e6a706d918013c8d621bb76c0a25b4"
+        }
+      ],
+      "expectedVersion": "417f2bd76b8b5fcc0f5be1db0b858edbadfc0bf788c985738912ca88a6557afb",
+      "actualVersion": "72a2dd769a8204571758e2cdb1fbe327412663c04b5c8aa290cb6b77a77df6b2"
+    }
+  ],
+  "totals": {
+    "annotationRecords": 4,
+    "reviewed": 1,
+    "pending": 1,
+    "rejected": 2,
+    "groups": 1,
+    "pendingGroups": 1,
+    "packagedBytes": 1000,
+    "todoCount": 3
+  },
+  "deliverable": true
+}

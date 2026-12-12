@@ -1,0 +1,4 @@
+<log>
+<session class="class-a" id="training" limit="5" region="north" starts="100" telescope="sky-one" until="160"/>
+<reservation class="class-a" created="85" id="app-one" learner="pupil-one" seats="4" session="training"/>
+</log>
